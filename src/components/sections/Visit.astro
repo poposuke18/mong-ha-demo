@@ -1,0 +1,175 @@
+---
+import { visit, studio } from '../../data/content';
+const zaloPhone = studio.zalo.replace(/[^0-9]/g, '');
+const phoneClean = studio.phone.replace(/[^0-9+]/g, '');
+const igHandle = studio.instagram.replace(/^@/, '');
+---
+<section id="visit" class="visit">
+  <div class="container-custom">
+    <header class="head">
+      <p class="eyebrow" data-reveal>{visit.eyebrow}</p>
+      <h2 data-reveal class="reveal-delay-1">
+        {visit.titleSerif}
+        <em class="display-italic"> {visit.titleItalic}</em>
+      </h2>
+      <p class="intro" data-reveal class:list={['reveal-delay-2']}>{visit.intro}</p>
+    </header>
+
+    <div class="grid">
+      <article class="card book" data-reveal class:list={['reveal-delay-1']}>
+        <h3>Đặt lịch</h3>
+        <p class="card-note">{visit.bookingNote}</p>
+        <div class="actions">
+          <a href={`https://zalo.me/${zaloPhone}`} class="btn-primary" target="_blank" rel="noopener">
+            Zalo · {studio.zalo}
+          </a>
+          <a href={`tel:${phoneClean}`} class="btn-ghost">
+            Gọi · {studio.phone}
+          </a>
+          <a href={`https://instagram.com/${igHandle}`} class="btn-ghost" target="_blank" rel="noopener">
+            Instagram · {studio.instagram}
+          </a>
+        </div>
+      </article>
+
+      <article class="card hours" data-reveal class:list={['reveal-delay-2']}>
+        <h3>Địa chỉ & giờ</h3>
+        <p class="addr">{studio.address}</p>
+        <ul>
+          {studio.hours.map((h) => (
+            <li><span>{h.d}</span><span>{h.t}</span></li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card things" data-reveal class:list={['reveal-delay-3']}>
+        <h3>Lưu ý nhỏ</h3>
+        <ul class="dots">
+          {visit.thingsToKnow.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+
+    <div class="map" data-reveal>
+      <iframe
+        src={studio.mapEmbed}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+        title="Bản đồ Móng Hà"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+  .head {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .head h2 { margin-block: 0.6rem 1rem; }
+  .intro {
+    max-width: 58ch;
+    margin-inline: auto;
+    color: var(--color-mocha-soft);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .card {
+    background: var(--color-cream-deep);
+    padding: 1.5rem;
+    border-radius: 6px;
+    border: 1px solid rgba(168, 106, 106, 0.12);
+  }
+  .card h3 {
+    font-style: italic;
+    color: var(--color-rose-deep);
+    margin-bottom: 0.85rem;
+  }
+  .card-note {
+    color: var(--color-mocha);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .actions a {
+    justify-content: center;
+    font-size: 0.8rem;
+  }
+  .addr {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    color: var(--color-mocha);
+  }
+  .hours ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .hours li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(168, 106, 106, 0.2);
+    font-size: 0.85rem;
+  }
+  .hours li:last-child { border-bottom: 0; }
+  .hours li span:last-child {
+    font-family: var(--font-mono);
+    color: var(--color-rose-deep);
+    font-size: 0.8rem;
+  }
+  .dots {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .dots li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--color-mocha);
+    line-height: 1.5;
+  }
+  .dots li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-rose-deep);
+  }
+  .map {
+    margin-top: 2.5rem;
+    aspect-ratio: 16 / 7;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(168, 106, 106, 0.12);
+  }
+  .map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(0.4) sepia(0.05);
+  }
+</style>

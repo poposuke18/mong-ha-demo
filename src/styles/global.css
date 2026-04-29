@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Móng Hà — soft feminine nail studio palette */
+  --color-cream: #fbf3ee;       /* page background, soft cream */
+  --color-cream-deep: #f4e4d8;  /* card backgrounds */
+  --color-rose: #d49b9b;        /* dusty rose accent */
+  --color-rose-deep: #a86a6a;   /* darker rose for buttons */
+  --color-rose-soft: #f0d4d0;   /* very soft rose hover */
+  --color-nude: #d8b8a3;        /* nude / skin-tone accent */
+  --color-mocha: #6e4f44;       /* warm dark brown — primary text */
+  --color-mocha-soft: #9c8378;  /* secondary text */
+  --color-stone: #c8b8ad;       /* divider / mist */
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-mocha);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--color-mocha);
+  }
+
+  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+  h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+  h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+
+  a {
+    color: inherit;
+    transition: color 220ms ease, opacity 220ms ease;
+  }
+
+  ::selection {
+    background: var(--color-rose-soft);
+    color: var(--color-mocha);
+  }
+}
+
+@layer components {
+  .container-custom {
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-custom { padding-inline: 2rem; }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-rose-deep);
+    font-weight: 500;
+  }
+
+  .display-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-rose-deep);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--color-rose-deep);
+    color: var(--color-cream);
+    padding: 0.85rem 1.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    border-radius: 999px;
+    transition: background 220ms ease, transform 220ms ease;
+  }
+  .btn-primary:hover {
+    background: var(--color-mocha);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-mocha);
+    padding: 0.85rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    border: 1px solid var(--color-rose-deep);
+    border-radius: 999px;
+    transition: background 220ms ease, color 220ms ease;
+  }
+  .btn-ghost:hover {
+    background: var(--color-rose-deep);
+    color: var(--color-cream);
+  }
+
+  .rule-thin {
+    display: inline-block;
+    width: 2.5rem;
+    height: 1px;
+    background: var(--color-rose-deep);
+    vertical-align: middle;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 1rem 0;
+    border-bottom: 1px dashed rgba(168, 106, 106, 0.25);
+  }
+
+  .price-row .leader {
+    flex: 1;
+    border-bottom: 1px dotted rgba(168, 106, 106, 0.35);
+    height: 0.6rem;
+  }
+
+  .price-row .price {
+    font-family: var(--font-mono);
+    color: var(--color-rose-deep);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}

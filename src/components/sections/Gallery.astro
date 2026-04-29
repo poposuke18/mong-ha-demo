@@ -1,0 +1,71 @@
+---
+import { gallery } from '../../data/content';
+---
+<section id="gallery" class="gallery">
+  <div class="container-custom">
+    <header class="head">
+      <p class="eyebrow" data-reveal>{gallery.eyebrow}</p>
+      <h2 data-reveal class="reveal-delay-1">
+        {gallery.titleSerif}
+        <em class="display-italic"> {gallery.titleItalic}</em>
+      </h2>
+      <p class="intro" data-reveal class:list={['reveal-delay-2']}>{gallery.intro}</p>
+    </header>
+    <div class="grid">
+      {gallery.items.map((it, i) => (
+        <figure class="cell" data-reveal class:list={[`reveal-delay-${Math.min((i % 3) + 1, 3)}`]}>
+          <img src={it.src} alt={it.cap} loading="lazy" />
+          <figcaption>{it.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery {
+    padding-block: clamp(3rem, 7vw, 6rem);
+    background: var(--color-cream-deep);
+  }
+  .head {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .head h2 { margin-block: 0.6rem 1rem; }
+  .intro {
+    max-width: 58ch;
+    margin-inline: auto;
+    color: var(--color-mocha-soft);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  }
+  .cell {
+    margin: 0;
+    background: var(--color-cream);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 350ms ease;
+  }
+  .cell:hover { transform: translateY(-3px); }
+  .cell img {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cell figcaption {
+    padding: 0.7rem 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-mocha-soft);
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import { studio } from '../data/content';
+const zaloPhone = studio.zalo.replace(/[^0-9]/g, '');
+const phoneClean = studio.phone.replace(/[^0-9+]/g, '');
+const igHandle = studio.instagram.replace(/^@/, '');
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container-custom">
+    <div class="row">
+      <div>
+        <div class="brand-line">
+          <span class="mark">H</span>
+          <span class="name">{studio.name}</span>
+        </div>
+        <p class="tagline">{studio.tagline}</p>
+      </div>
+      <div class="contact">
+        <p><a href={`tel:${phoneClean}`}>{studio.phone}</a></p>
+        <p><a href={`https://zalo.me/${zaloPhone}`} target="_blank" rel="noopener">Zalo · {studio.zalo}</a></p>
+        <p><a href={`https://instagram.com/${igHandle}`} target="_blank" rel="noopener">Instagram · {studio.instagram}</a></p>
+        <p>{studio.address}</p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {year} {studio.name}</span>
+      <span>·</span>
+      <span>Mẫu website ví dụ — Studio T. Ishi</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4rem;
+    padding-block: 3rem 2rem;
+    background: var(--color-cream-deep);
+    color: var(--color-mocha);
+    border-top: 1px solid rgba(168, 106, 106, 0.12);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+  @media (min-width: 768px) {
+    .row { grid-template-columns: 1fr 1fr; }
+  }
+  .brand-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.5rem;
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-rose-deep);
+    border-radius: 999px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--color-rose-deep);
+  }
+  .name {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+  }
+  .tagline {
+    font-size: 0.9rem;
+    color: var(--color-mocha-soft);
+    max-width: 28ch;
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+  .contact a {
+    color: var(--color-mocha);
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(168, 106, 106, 0.4);
+    transition: color 220ms ease, border-color 220ms ease;
+  }
+  .contact a:hover {
+    color: var(--color-rose-deep);
+    border-color: var(--color-rose-deep);
+  }
+  .legal {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(168, 106, 106, 0.25);
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-mocha-soft);
+  }
+</style>

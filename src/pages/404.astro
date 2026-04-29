@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Không tìm thấy trang — Móng Hà" description="Trang bạn tìm không tồn tại.">
+  <section class="nf">
+    <div class="container-custom">
+      <p class="eyebrow">404 · KHÔNG TÌM THẤY</p>
+      <h1>Hà <em class="display-italic">không tìm thấy trang này.</em></h1>
+      <p class="body">Có thể đường dẫn cũ đã thay đổi. Quay về trang chính nhé.</p>
+      <a href="/" class="btn-primary">Về trang chính</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+  }
+  .nf .container-custom > * + * { margin-top: 1.25rem; }
+  .body { color: var(--color-mocha-soft); max-width: 50ch; margin-inline: auto; }
+  .nf h1 { line-height: 1.15; }
+</style>

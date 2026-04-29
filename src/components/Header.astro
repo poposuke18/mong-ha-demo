@@ -1,0 +1,99 @@
+---
+import { studio } from '../data/content';
+const navLinks = [
+  { href: '#about', label: 'Về Hà' },
+  { href: '#menu', label: 'Bảng giá' },
+  { href: '#gallery', label: 'Tác phẩm' },
+  { href: '#visit', label: 'Đặt lịch' },
+];
+const zaloPhone = studio.zalo.replace(/[^0-9]/g, '');
+---
+<header class="site-header">
+  <div class="container-custom inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-name">{studio.name}</span>
+    </a>
+    <nav class="nav">
+      {navLinks.map((l) => (
+        <a href={l.href}>{l.label}</a>
+      ))}
+    </nav>
+    <a href={`https://zalo.me/${zaloPhone}`} class="cta" target="_blank" rel="noopener">
+      Đặt lịch
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(251, 243, 238, 0.92);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid rgba(168, 106, 106, 0.12);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.9rem;
+    gap: 1.5rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--color-mocha);
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-rose-deep);
+    border-radius: 999px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--color-rose-deep);
+    line-height: 1;
+  }
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+  }
+  .nav {
+    display: none;
+    gap: 1.6rem;
+  }
+  .nav a {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--color-mocha-soft);
+    text-decoration: none;
+    transition: color 220ms ease;
+  }
+  .nav a:hover { color: var(--color-rose-deep); }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-rose-deep);
+    color: var(--color-cream);
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: background 220ms ease;
+  }
+  .cta:hover { background: var(--color-mocha); }
+
+  @media (min-width: 768px) {
+    .nav { display: inline-flex; }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import { hero, studio } from '../../data/content';
+const zaloPhone = studio.zalo.replace(/[^0-9]/g, '');
+---
+<section class="hero">
+  <div class="container-custom inner">
+    <div class="text">
+      <p class="eyebrow" data-reveal>{hero.eyebrow}</p>
+      <h1 data-reveal class="reveal-delay-1">
+        {hero.titleSerif}
+        <br />
+        <em class="display-italic">{hero.titleItalic}</em>
+      </h1>
+      <p class="lede" data-reveal class:list={['reveal-delay-2']}>{hero.body}</p>
+      <div class="ctas" data-reveal class:list={['reveal-delay-3']}>
+        <a href={`https://zalo.me/${zaloPhone}`} class="btn-primary" target="_blank" rel="noopener">
+          {hero.cta.primary}
+        </a>
+        <a href="#menu" class="btn-ghost">{hero.cta.secondary}</a>
+      </div>
+      <p class="meta" data-reveal class:list={['reveal-delay-3']}>
+        <span>{studio.district}</span>
+        <span class="dot">·</span>
+        <span>Đặt trước 1-2 ngày</span>
+        <span class="dot">·</span>
+        <span>25 khách / tuần</span>
+      </p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="frame">
+        <img
+          src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80"
+          alt=""
+          loading="eager"
+        />
+      </div>
+      <div class="stamp">
+        <span class="stamp-line">EST.</span>
+        <span class="stamp-year">2024</span>
+        <span class="stamp-line">SÀI GÒN</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 7rem);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 50% at 80% 0%, rgba(212, 155, 155, 0.12), transparent 70%),
+      radial-gradient(50% 40% at 0% 30%, rgba(216, 184, 163, 0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .inner { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; }
+  }
+  h1 {
+    margin-block: 1rem 1.25rem;
+  }
+  .lede {
+    color: var(--color-mocha-soft);
+    max-width: 50ch;
+    margin-bottom: 1.75rem;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-mocha-soft);
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+  .meta .dot { color: var(--color-rose); }
+  .art {
+    position: relative;
+  }
+  .frame {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 25px 50px -20px rgba(110, 79, 68, 0.3);
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .stamp {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 1rem 1.4rem;
+    background: var(--color-cream);
+    border: 1px solid var(--color-rose-deep);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    color: var(--color-rose-deep);
+  }
+  .stamp-line {
+    font-size: 0.55rem;
+    letter-spacing: 0.32em;
+  }
+  .stamp-year {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--color-mocha);
+    line-height: 1;
+  }
+</style>
