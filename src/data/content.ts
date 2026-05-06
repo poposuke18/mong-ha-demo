@@ -89,14 +89,13 @@ export const gallery = {
   titleItalic: 'Hà đã làm',
   intro:
     'Phần lớn khách của Hà chọn tông nude, kem, hoặc burgundy — kín đáo, đi làm văn phòng được, đi tiệc cũng được.',
-  // Unsplash placeholders — replace with real photos when available
   items: [
-    { src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80', cap: 'Nude Glaze · Gel Art nhẹ' },
-    { src: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=900&q=80', cap: 'Cat-Eye Burgundy · Magnetic' },
-    { src: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=900&q=80', cap: 'Pearl French · Hàn Quốc' },
-    { src: 'https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=900&q=80', cap: 'Chrome Mocha · Vẽ tay' },
-    { src: 'https://images.unsplash.com/photo-1610992015734-a594be24a3c0?auto=format&fit=crop&w=900&q=80', cap: 'Milky White · Tối giản' },
-    { src: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=900&q=80', cap: 'Floral Detail · Cô dâu' },
+    { src: '/images/gallery-nude-glaze.png', cap: 'Nude Glaze · Gel Art nhẹ' },
+    { src: '/images/gallery-cateye-burgundy.png', cap: 'Cat-Eye Burgundy · Magnetic' },
+    { src: '/images/gallery-pearl-french.png', cap: 'Pearl French · Hàn Quốc' },
+    { src: '/images/gallery-chrome-mocha.png', cap: 'Chrome Mocha · Vẽ tay' },
+    { src: '/images/gallery-milky-white.png', cap: 'Milky White · Tối giản' },
+    { src: '/images/gallery-floral-bridal.png', cap: 'Floral Detail · Cô dâu' },
   ],
 };
 
@@ -120,5 +119,5 @@ export const meta = {
   title: 'Móng Hà — Tiệm móng cá nhân tại Quận 3, Sài Gòn',
   description:
     'Tiệm móng cá nhân của Hà tại Quận 3, TP. HCM. Tay nghề K-Beauty từ Seoul, không gian yên tĩnh, mỗi tuần chỉ nhận 25 khách. Đặt lịch qua Zalo.',
-  ogImage: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80',
+  ogImage: '/images/og.png',
 };
